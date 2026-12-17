@@ -1,0 +1,10 @@
+.local/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+artifacts/
+kind-state/
+bin/
+*.kubeconfig
+*.secret.yaml

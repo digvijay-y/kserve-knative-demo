@@ -57,13 +57,13 @@ Files above are targets to create during implementation, not existing deliverabl
 
 ## Task 1 — Inspect prerequisites and lock compatible versions
 
-- [ ] Complete
+- [x] Complete
 
 Inspect the host's container runtime, CPU architecture, available resources, and installed tools. Select kind as the default local cluster. Record any reason to use another local cluster instead.
 
 Consult official documentation for the selected KServe release and its compatible Kubernetes, Knative, Istio, and cert-manager versions. The linked canary example below is explicitly for KServe 0.17; do not assume its installation instructions or deployment-mode annotation apply unchanged to another release.
 
-Create `versions.env` containing exact versions for cluster tools, node image, controllers, serving runtime, storage initializer, MinIO server/client, and Python model dependencies. Avoid `latest`. Verify selected images can actually be retrieved for the host architecture. Ensure the training scikit-learn version matches the serving runtime's model-loading requirements.
+Create `versions.env` containing exact versions for cluster tools, node image, controllers, serving runtime, storage initializer, MinIO server, and Python model dependencies. Use a pinned Python S3 client for artifact upload, so a MinIO client image is unnecessary. Avoid `latest`. Verify selected images can actually be retrieved or built for the host architecture. Ensure the training scikit-learn version matches the serving runtime's model-loading requirements.
 
 Create `.gitignore` for credentials, virtual environments, generated artifacts, and local cluster state. Implement a read-only preflight script that reports missing prerequisites and checks resources against the selected stack's requirements. Record the chosen cluster name `kserve-demo`, expected context `kind-kserve-demo`, and namespace `kserve-demo`.
 
@@ -95,7 +95,7 @@ Acceptance: fresh-process loading of both saved models succeeds; the same saved 
 
 - [ ] Complete
 
-Deploy pinned MinIO with storage sufficient to survive demo pod restarts. Generate local credentials and create bucket `models`. Upload artifacts to `iris/v1/` and `iris/v2/`. Use a scoped read-only inference credential if supported by the selected MinIO setup; retain upload/admin credentials only in preparation tooling.
+Deploy pinned MinIO with storage sufficient to survive demo pod restarts. Generate local credentials and create bucket `models`. Upload artifacts to `iris/v1/` and `iris/v2/` with a pinned Python S3 client. Use a scoped read-only inference credential if supported by the selected MinIO setup; retain upload/admin credentials only in preparation tooling.
 
 Create a dedicated inference ServiceAccount and credential Secret using the selected KServe release's documented S3 settings: endpoint, TLS behavior, region, and credential association. Reference the ServiceAccount from the predictor. Keep actual Secret manifests under `.local/`; checked-in examples must contain placeholders. Explain that any HTTP endpoint is confined to this local demo.
 
